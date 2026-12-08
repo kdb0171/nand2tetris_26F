@@ -1,0 +1,73 @@
+// ECEG 431 Project 9
+// 9/Frogger/Obstacle.jack
+// Obstacle for Frogger - a rectangle that slides left or right and wraps around
+
+class Obstacle {
+
+    field int x, y;
+    field int width, height;
+    field int direction;   // 1 = left, 2 = right
+    field int speed;       // pixels per frame
+
+    constructor Obstacle new(int Ax, int Ay, int Awidth, int Aheight, int Adirection, int Aspeed) {
+        let x = Ax;
+        let y = Ay;
+        let width = Awidth;
+        let height = Aheight;
+        let direction = Adirection;
+        let speed = Aspeed;
+        do show();
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void show() {
+        do Screen.setColor(true);
+        do draw();
+        return;
+    }
+
+    method void hide() {
+        do Screen.setColor(false);
+        do draw();
+        return;
+    }
+
+    method void draw() {
+        do Screen.drawRectangle(x, y, x + width, y + height);
+        return;
+    }
+
+    // Moves one step; wraps to the other side at the screen edge
+    method void move() {
+        do hide();
+        if (direction = 2) {
+            if ((x + width + speed) > 511) {
+                let x = 0;
+            } else {
+                let x = x + speed;
+            }
+        } else {
+            if ((x - speed) < 0) {
+                let x = 511 - width;
+            } else {
+                let x = x - speed;
+            }
+        }
+        do show();
+        return;
+    }
+
+    // True if the given box overlaps this obstacle
+    method boolean hits(int left, int right, int top, int bottom) {
+        if (right < x) { return false; }
+        if (left > (x + width)) { return false; }
+        if (bottom < y) { return false; }
+        if (top > (y + height)) { return false; }
+        return true;
+    }
+}

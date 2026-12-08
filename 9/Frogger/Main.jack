@@ -1,0 +1,13 @@
+// ECEG 431 Project 9
+// 9/Frogger/Main.jack
+// Main class for the Frogger game
+
+class Main {
+    function void main() {
+        var FroggerGame game;
+        let game = FroggerGame.new();
+        do game.run();
+        do game.dispose();
+        return;
+    }
+}

@@ -105,5 +105,3 @@ class Parser(object):
             if line == '':
                 continue
             self._lines.append(line)
-
-

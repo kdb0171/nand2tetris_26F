@@ -1,0 +1,129 @@
+// ECEG 431 Project 9
+// 9/Frogger/FroggerGame.jack
+// Implements the Frogger game
+
+class FroggerGame {
+
+    field Frog frog;
+    field Array obstacles;
+    field int numObstacles;
+    field boolean exit;
+
+    constructor FroggerGame new() {
+        var int i;
+        do Screen.clearScreen();
+        let exit = false;
+        let numObstacles = 18;
+
+        let frog = Frog.new(256, 240, 8);
+
+        let obstacles = Array.new(numObstacles);
+
+        // Original rows (every 40 px)
+        // Row 1
+        let obstacles[0] = Obstacle.new(  0, 194, 60, 12, 2, 2);
+        let obstacles[1] = Obstacle.new(200, 194, 60, 12, 2, 2);
+
+        // Row 2
+        let obstacles[2] = Obstacle.new(100, 154, 60, 12, 1, 3);
+        let obstacles[3] = Obstacle.new(300, 154, 60, 12, 1, 3);
+
+        // Row 3
+        let obstacles[4] = Obstacle.new(200, 114, 60, 12, 2, 4);
+        let obstacles[5] = Obstacle.new(400, 114, 60, 12, 2, 4);
+
+        // Row 4
+        let obstacles[6] = Obstacle.new(300,  74, 60, 12, 1, 2);
+        let obstacles[7] = Obstacle.new(100,  74, 60, 12, 1, 2);
+
+        // Row 5
+        let obstacles[8] = Obstacle.new(200,  34, 60, 12, 2, 3);
+        let obstacles[9] = Obstacle.new(  0,  34, 60, 12, 2, 3);
+
+        // In-between rows (halfway between the original rows)
+        // Row 1.5
+        let obstacles[10] = Obstacle.new( 50, 174, 60, 12, 1, 3);
+        let obstacles[11] = Obstacle.new(300, 174, 60, 12, 1, 3);
+
+        // Row 2.5
+        let obstacles[12] = Obstacle.new(150, 134, 60, 12, 2, 2);
+        let obstacles[13] = Obstacle.new(350, 134, 60, 12, 2, 2);
+
+        // Row 3.5
+        let obstacles[14] = Obstacle.new(250,  94, 60, 12, 1, 3);
+        let obstacles[15] = Obstacle.new( 50,  94, 60, 12, 1, 3);
+
+        // Row 4.5
+        let obstacles[16] = Obstacle.new(100,  54, 60, 12, 2, 4);
+        let obstacles[17] = Obstacle.new(350,  54, 60, 12, 2, 4);
+
+        return this;
+    }
+
+    method void dispose() {
+        var int i;
+        var Obstacle o;
+        let i = 0;
+        while (i < numObstacles) {
+            let o = obstacles[i];
+            do o.dispose();
+            let i = i + 1;
+        }
+        do obstacles.dispose();
+        do frog.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    // Runs the game. Arrow keys hop the frog once per press; Q quits.
+    method void run() {
+        var char key;
+        var boolean keyHeld;
+        var int i;
+        var Obstacle o;
+
+        let keyHeld = false;
+
+        while (~exit) {
+
+            // read the keyboard (without waiting)
+            let key = Keyboard.keyPressed();
+            if (key = 0) {
+                let keyHeld = false;
+            } else {
+                if (~keyHeld) {
+                    let keyHeld = true;
+                    if (key = 131) { do frog.moveUp(); }    // Up arrow
+                    if (key = 133) { do frog.moveDown(); }  // Down arrow
+                    if (key = 130) { do frog.moveLeft(); }  // Left arrow
+                    if (key = 132) { do frog.moveRight(); } // Right arrow
+                    if (key = 81)  { let exit = true; }     // "Q" key
+                }
+            }
+
+            // move every obstacle and check for collision
+            let i = 0;
+            while (i < numObstacles) {
+                let o = obstacles[i];
+                do o.move();
+                if (o.hits(frog.getLeft(), frog.getRight(), frog.getTop(), frog.getBottom())) {
+                    do frog.reset();
+                }
+                let i = i + 1;
+            }
+
+            // obstacles may have erased part of the frog, so redraw it
+            do frog.show();
+
+            // reached the top = win
+            if (frog.getTop() < 15) {
+                do Output.moveCursor(0, 0);
+                do Output.printString("YOU WIN!");
+                let exit = true;
+            }
+
+            do Sys.wait(45);
+        }
+        return;
+    }
+}

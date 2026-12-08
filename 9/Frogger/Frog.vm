@@ -1,0 +1,209 @@
+function Frog.new 0
+push constant 6
+call Memory.alloc 1
+pop pointer 0
+push argument 0
+pop this 0
+push argument 1
+pop this 1
+push argument 0
+pop this 3
+push argument 1
+pop this 4
+push argument 2
+pop this 2
+push constant 20
+pop this 5
+push pointer 0
+call Frog.show 1
+pop temp 0
+push pointer 0
+return
+function Frog.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return
+function Frog.show 0
+push argument 0
+pop pointer 0
+push constant 0
+not
+call Screen.setColor 1
+pop temp 0
+push pointer 0
+call Frog.draw 1
+pop temp 0
+push constant 0
+return
+function Frog.hide 0
+push argument 0
+pop pointer 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push pointer 0
+call Frog.draw 1
+pop temp 0
+push constant 0
+return
+function Frog.draw 0
+push argument 0
+pop pointer 0
+push this 0
+push this 1
+push this 2
+call Screen.drawCircle 3
+pop temp 0
+push constant 0
+return
+function Frog.reset 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Frog.hide 1
+pop temp 0
+push this 3
+pop this 0
+push this 4
+pop this 1
+push pointer 0
+call Frog.show 1
+pop temp 0
+push constant 0
+return
+function Frog.getLeft 0
+push argument 0
+pop pointer 0
+push this 0
+push this 2
+sub
+return
+function Frog.getRight 0
+push argument 0
+pop pointer 0
+push this 0
+push this 2
+add
+return
+function Frog.getTop 0
+push argument 0
+pop pointer 0
+push this 1
+push this 2
+sub
+return
+function Frog.getBottom 0
+push argument 0
+pop pointer 0
+push this 1
+push this 2
+add
+return
+function Frog.moveUp 0
+push argument 0
+pop pointer 0
+push this 1
+push this 5
+sub
+push this 2
+sub
+push constant 0
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push pointer 0
+call Frog.hide 1
+pop temp 0
+push this 1
+push this 5
+sub
+pop this 1
+push pointer 0
+call Frog.show 1
+pop temp 0
+label IF_FALSE0
+push constant 0
+return
+function Frog.moveDown 0
+push argument 0
+pop pointer 0
+push this 1
+push this 5
+add
+push this 2
+add
+push constant 255
+lt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push pointer 0
+call Frog.hide 1
+pop temp 0
+push this 1
+push this 5
+add
+pop this 1
+push pointer 0
+call Frog.show 1
+pop temp 0
+label IF_FALSE0
+push constant 0
+return
+function Frog.moveLeft 0
+push argument 0
+pop pointer 0
+push this 0
+push this 5
+sub
+push this 2
+sub
+push constant 0
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push pointer 0
+call Frog.hide 1
+pop temp 0
+push this 0
+push this 5
+sub
+pop this 0
+push pointer 0
+call Frog.show 1
+pop temp 0
+label IF_FALSE0
+push constant 0
+return
+function Frog.moveRight 0
+push argument 0
+pop pointer 0
+push this 0
+push this 5
+add
+push this 2
+add
+push constant 511
+lt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push pointer 0
+call Frog.hide 1
+pop temp 0
+push this 0
+push this 5
+add
+pop this 0
+push pointer 0
+call Frog.show 1
+pop temp 0
+label IF_FALSE0
+push constant 0
+return

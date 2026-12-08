@@ -1,0 +1,94 @@
+// ECEG 431 Project 9
+// 9/Frogger/Frog.jack
+// Frog for Frogger - a circle that jumps one step per key press
+
+class Frog {
+
+    field int x, y;          // center of the frog
+    field int radius;
+    field int startX, startY;
+    field int jump;          // distance of one hop
+
+    constructor Frog new(int Ax, int Ay, int Aradius) {
+        let x = Ax;
+        let y = Ay;
+        let startX = Ax;
+        let startY = Ay;
+        let radius = Aradius;
+        let jump = 20;
+        do show();
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void show() {
+        do Screen.setColor(true);
+        do draw();
+        return;
+    }
+
+    method void hide() {
+        do Screen.setColor(false);
+        do draw();
+        return;
+    }
+
+    method void draw() {
+        do Screen.drawCircle(x, y, radius);
+        return;
+    }
+
+    // Puts the frog back at its starting spot
+    method void reset() {
+        do hide();
+        let x = startX;
+        let y = startY;
+        do show();
+        return;
+    }
+
+    method int getLeft()   { return x - radius; }
+    method int getRight()  { return x + radius; }
+    method int getTop()    { return y - radius; }
+    method int getBottom() { return y + radius; }
+
+    method void moveUp() {
+        if ((y - jump - radius) > 0) {
+            do hide();
+            let y = y - jump;
+            do show();
+        }
+        return;
+    }
+
+    method void moveDown() {
+        if ((y + jump + radius) < 255) {
+            do hide();
+            let y = y + jump;
+            do show();
+        }
+        return;
+    }
+
+    method void moveLeft() {
+        if ((x - jump - radius) > 0) {
+            do hide();
+            let x = x - jump;
+            do show();
+        }
+        return;
+    }
+
+    method void moveRight() {
+        if ((x + jump + radius) < 511) {
+            do hide();
+            let x = x + jump;
+            do show();
+        }
+        return;
+    }
+}
